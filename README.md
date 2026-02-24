@@ -1,70 +1,159 @@
-# Getting Started with Create React App
+# NextAI – AI Chat with PDF Support
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An AI-powered full-stack web application that allows users to chat with an LLM and upload PDFs for question answering.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+* Chat with an AI assistant powered by OpenAI API
+* Upload PDF documents and extract content
+* Ask questions based on uploaded documents
+* Real-time interaction with a responsive UI
+* Full-stack architecture (React + Node.js)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+### Frontend
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* React (Create React App)
+* JavaScript (ES6+)
+* Axios
 
-### `npm run build`
+### Backend
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* Node.js
+* Express.js
+* OpenAI API
+* PDF parsing libraries
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project Structure
 
-### `npm run eject`
+```
+NextAI/
+│
+├── src/                # React frontend
+│   ├── components/
+│   │   ├── ChatComponent.js
+│   │   ├── PdfUploader.js
+│   │   └── RenderQA.js
+│   └── App.js
+│
+├── server/             # Backend (Node.js + Express)
+│   ├── server.js
+│   ├── chat.js
+│   └── package.json
+│
+├── .env.example
+├── package.json
+└── README.md
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Setup Instructions
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 1. Clone the repository
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+git clone https://github.com/yixunli-dev/NextAI.git
+cd NextAI
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 2. Install dependencies
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+#### Frontend
 
-### Code Splitting
+```
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+#### Backend
 
-### Analyzing the Bundle Size
+```
+cd server
+npm install
+cd ..
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+### 3. Environment Variables
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Create a `.env` file in the root directory:
 
-### Advanced Configuration
+```
+REACT_APP_DOMAIN=http://localhost:5001
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Create a `.env` file inside `/server`:
 
-### Deployment
+```
+OPENAI_API_KEY=your_openai_api_key
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+### 4. Run the application
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+#### Start backend
+
+```
+cd server
+node server.js
+```
+
+#### Start frontend
+
+```
+npm start
+```
+
+---
+
+## How It Works
+
+1. User uploads a PDF file
+2. Backend parses and extracts text
+3. User asks a question
+4. Backend sends prompt + context to OpenAI
+5. AI generates response and returns to frontend
+
+---
+
+## API Overview
+
+### POST /chat
+
+* Input: user message
+* Output: AI response
+
+### POST /upload
+
+* Input: PDF file
+* Output: extracted content
+
+---
+
+## Future Improvements
+
+* Add vector database (e.g., Pinecone / FAISS)
+* Implement chunking + embeddings for better retrieval
+* Support multi-document querying
+* Add authentication system
+* Deploy to cloud (AWS / GCP)
+
+---
+
+## Author
+
+Yixun Li
+Northeastern University – Computer Science
+
+---
